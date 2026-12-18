@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_equipment_loan_list" model="ir.ui.view">
+        <field name="name">equipment.loan.list</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue" decoration-muted="state == 'returned'">
+                <field name="name"/>
+                <field name="item_id"/>
+                <field name="employee_id"/>
+                <field name="date_out"/>
+                <field name="date_due"/>
+                <field name="date_return" optional="hide"/>
+                <field name="days_overdue" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'lent'"
+                       decoration-success="state == 'returned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_equipment_loan_form" model="ir.ui.view">
+        <field name="name">equipment.loan.form</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_lend" type="object" string="Lend" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_return" type="object" string="Mark as Returned" class="oe_highlight" invisible="state != 'lent'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,lent,returned"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not is_overdue">
+                        Overdue by <field name="days_overdue" class="oe_inline"/> day(s). Ask the employee to return it.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="item_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="date_out" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state == 'returned'"/>
+                            <field name="date_return" invisible="state != 'returned'"/>
+                            <field name="is_overdue" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Condition when lent, accessories included..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_equipment_loan_search" model="ir.ui.view">
+        <field name="name">equipment.loan.search</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="item_id"/>
+                <field name="employee_id"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'lent'))]"/>
+                <filter name="lent" string="Lent" domain="[('state', '=', 'lent')]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="returned" string="Returned" domain="[('state', '=', 'returned')]"/>
+                <separator/>
+                <filter name="my_loans" string="My Responsibility" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                <filter name="group_item" string="Equipment" context="{'group_by': 'item_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_equipment_loan" model="ir.actions.act_window">
+        <field name="name">Loans</field>
+        <field name="res_model">equipment.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first loan</p>
+            <p>Pick the equipment, who takes it and when it is due back. Odoo will remind you when it is late.</p>
+        </field>
+    </record>
+</odoo>

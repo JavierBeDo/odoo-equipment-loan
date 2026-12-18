@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_equipment_loan_item_list" model="ir.ui.view">
+        <field name="name">equipment.loan.item.list</field>
+        <field name="model">equipment.loan.item</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category"/>
+                <field name="serial_number" optional="hide"/>
+                <field name="current_employee_id"/>
+                <field name="is_lent" widget="boolean" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_equipment_loan_item_form" model="ir.ui.view">
+        <field name="name">equipment.loan.item.form</field>
+        <field name="model">equipment.loan.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_loans" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="loan_count" widget="statinfo" string="Loans"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Lenovo ThinkPad T14"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="serial_number"/>
+                        </group>
+                        <group>
+                            <field name="is_lent"/>
+                            <field name="current_employee_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Condition, accessories included..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_equipment_loan_item_search" model="ir.ui.view">
+        <field name="name">equipment.loan.item.search</field>
+        <field name="model">equipment.loan.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Equipment" filter_domain="['|', '|', ('name', 'ilike', self), ('code', 'ilike', self), ('serial_number', 'ilike', self)]"/>
+                <field name="current_employee_id"/>
+                <filter name="available" string="Available" domain="[('is_lent', '=', False)]"/>
+                <filter name="lent" string="Lent" domain="[('is_lent', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                <filter name="group_employee" string="Currently With" context="{'group_by': 'current_employee_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_equipment_loan_item" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">equipment.loan.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first piece of equipment</p>
+            <p>Laptops, phones, tools... anything you lend to your team.</p>
+        </field>
+    </record>
+</odoo>

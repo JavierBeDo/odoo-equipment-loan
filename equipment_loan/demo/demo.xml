@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Employees -->
+    <record id="demo_employee_laura" model="hr.employee"><field name="name">Laura Gómez</field></record>
+    <record id="demo_employee_marc" model="hr.employee"><field name="name">Marc Soler</field></record>
+    <record id="demo_employee_ana" model="hr.employee"><field name="name">Ana Ruiz</field></record>
+
+    <!-- Equipment -->
+    <record id="demo_item_laptop_1" model="equipment.loan.item">
+        <field name="name">Lenovo ThinkPad T14</field>
+        <field name="code">LAP-001</field>
+        <field name="category">laptop</field>
+        <field name="serial_number">PF3K2M91</field>
+    </record>
+    <record id="demo_item_laptop_2" model="equipment.loan.item">
+        <field name="name">Dell Latitude 5420</field>
+        <field name="code">LAP-002</field>
+        <field name="category">laptop</field>
+        <field name="serial_number">7XJ4D93</field>
+    </record>
+    <record id="demo_item_phone" model="equipment.loan.item">
+        <field name="name">Company phone (Samsung A54)</field>
+        <field name="code">PHN-001</field>
+        <field name="category">phone</field>
+    </record>
+    <record id="demo_item_drill" model="equipment.loan.item">
+        <field name="name">Cordless drill Bosch 18V</field>
+        <field name="code">TOL-001</field>
+        <field name="category">tool</field>
+    </record>
+    <record id="demo_item_monitor" model="equipment.loan.item">
+        <field name="name">27" monitor</field>
+        <field name="code">OTH-001</field>
+        <field name="category">other</field>
+    </record>
+
+    <!-- Loans: one overdue, one on time, one returned, one draft -->
+    <record id="demo_loan_overdue" model="equipment.loan">
+        <field name="item_id" ref="demo_item_laptop_1"/>
+        <field name="employee_id" ref="demo_employee_laura"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_out" eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() - timedelta(days=9)).strftime('%Y-%m-%d')"/>
+        <field name="state">lent</field>
+    </record>
+    <record id="demo_loan_ontime" model="equipment.loan">
+        <field name="item_id" ref="demo_item_phone"/>
+        <field name="employee_id" ref="demo_employee_marc"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_out" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + timedelta(days=11)).strftime('%Y-%m-%d')"/>
+        <field name="state">lent</field>
+    </record>
+    <record id="demo_loan_returned" model="equipment.loan">
+        <field name="item_id" ref="demo_item_drill"/>
+        <field name="employee_id" ref="demo_employee_ana"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_out" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() - timedelta(days=13)).strftime('%Y-%m-%d')"/>
+        <field name="date_return" eval="(DateTime.today() - timedelta(days=14)).strftime('%Y-%m-%d')"/>
+        <field name="state">returned</field>
+    </record>
+    <record id="demo_loan_draft" model="equipment.loan">
+        <field name="item_id" ref="demo_item_monitor"/>
+        <field name="employee_id" ref="demo_employee_ana"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_out" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + timedelta(days=30)).strftime('%Y-%m-%d')"/>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+# Odoo 18 + PostgreSQL with the module mounted, for trying it out locally.
+#
+#   docker compose run --rm odoo odoo -d demo -i equipment_loan --stop-after-init
+#   docker compose up -d
+#
+# Then open http://localhost:8069 (database "demo", user admin, password admin).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./equipment_loan:/mnt/extra-addons/equipment_loan
+
+volumes:
+  db-data:
+  odoo-data:

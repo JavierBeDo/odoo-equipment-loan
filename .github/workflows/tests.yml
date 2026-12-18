@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  odoo-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get Odoo 18.0
+        run: git clone --depth 1 --branch 18.0 https://github.com/odoo/odoo.git "$HOME/odoo"
+
+      - name: Install Odoo dependencies
+        run: |
+          sed -E 's/^psycopg2==.*/psycopg2-binary/; /^python-ldap/d' "$HOME/odoo/requirements.txt" > /tmp/requirements.txt
+          pip install -r /tmp/requirements.txt
+
+      - name: Install the module and run its tests
+        run: |
+          python "$HOME/odoo/odoo-bin" -d test -i equipment_loan \
+            --addons-path="$HOME/odoo/addons,$HOME/odoo/odoo/addons,$GITHUB_WORKSPACE" \
+            --db_host=localhost --db_user=odoo --db_password=odoo \
+            --test-tags=equipment_loan --stop-after-init --log-level=test \
+            2>&1 | tee /tmp/odoo-test.log
+          grep -q " 0 failed, 0 error(s) of " /tmp/odoo-test.log
