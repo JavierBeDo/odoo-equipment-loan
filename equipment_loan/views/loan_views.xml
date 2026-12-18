@@ -147,7 +147,7 @@
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('view_equipment_loan_mine_list')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('view_equipment_loan_mine_form')})]"/>
-        <field name="domain">[('state', '!=', 'draft')]</field>
+        <field name="domain">[('state', '!=', 'draft'), ('employee_id.user_id', '=', uid)]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Nothing lent to you</p>
             <p>The equipment lent to you will show up here, with its return date.</p>

@@ -4,6 +4,7 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged("post_install", "-at_install")
@@ -203,3 +204,15 @@ class TestEquipmentLoan(TransactionCase):
         for xmlid in ("group_user", "group_manager"):
             group = self.env.ref("equipment_loan." + xmlid)
             self.assertEqual(group.category_id, category)
+
+    def test_my_equipment_menu_only_lists_my_own_loans(self):
+        """Even the loans team sees only their own loans under "My Equipment"."""
+        team, employee = self._employee_user("loan_team_emp", "Team Member")
+        team.write({"groups_id": [(4, self.env.ref("equipment_loan.group_user").id)]})
+        mine = self._loan(item=self.laptop, employee=employee)
+        other = self._loan(item=self.phone, employee=self.marc)
+        action = self.env.ref("equipment_loan.action_equipment_loan_mine").sudo()
+        domain = safe_eval(action.domain, {"uid": team.id})
+        found = self.env["equipment.loan"].with_user(team).search(domain)
+        self.assertEqual(found, mine)
+        self.assertNotIn(other, found)

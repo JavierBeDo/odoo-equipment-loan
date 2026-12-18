@@ -49,7 +49,7 @@ Con Odoo 18 ya instalado, copia la carpeta `equipment_loan` a tus addons e inst�
 
 ## Tests
 
-Hay 20 tests automáticos (flujo de préstamo, un equipo no se presta dos veces, estado del equipo, búsqueda de vencidos, acción programada sin duplicados, permisos y qué ve cada empleado...). Se ejecutan en cada `push` con GitHub Actions contra Odoo 18.0. En local:
+Hay 21 tests automáticos (flujo de préstamo, un equipo no se presta dos veces, estado del equipo, búsqueda de vencidos, acción programada sin duplicados, permisos y qué ve cada empleado...). Se ejecutan en cada `push` con GitHub Actions contra Odoo 18.0. En local:
 
 ```bash
 ./odoo-bin -d test -i equipment_loan --test-tags=equipment_loan --stop-after-init
