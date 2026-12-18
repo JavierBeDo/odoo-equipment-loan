@@ -34,6 +34,14 @@
         <field name="category">other</field>
     </record>
 
+    <record id="demo_item_projector" model="equipment.loan.item">
+        <field name="name">Meeting room projector</field>
+        <field name="code">OTH-002</field>
+        <field name="category">other</field>
+        <field name="state">maintenance</field>
+        <field name="notes">Lamp flickers; sent to the technician.</field>
+    </record>
+
     <!-- Loans: one overdue, one on time, one returned, one draft -->
     <record id="demo_loan_overdue" model="equipment.loan">
         <field name="item_id" ref="demo_item_laptop_1"/>

@@ -21,6 +21,18 @@ class EquipmentLoanItem(models.Model):
         required=True,
     )
     serial_number = fields.Char()
+    state = fields.Selection(
+        [
+            ("available", "In Service"),
+            ("maintenance", "In Maintenance"),
+            ("retired", "Retired"),
+        ],
+        string="Status",
+        default="available",
+        required=True,
+        copy=False,
+        tracking=True,
+    )
     notes = fields.Text()
     active = fields.Boolean(default=True)
     loan_ids = fields.One2many("equipment.loan", "item_id", string="Loans")
@@ -58,6 +70,25 @@ class EquipmentLoanItem(models.Model):
                 raise ValidationError(
                     self.env._("The internal reference %s is already in use.", item.code)
                 )
+
+    @api.constrains("state")
+    def _check_state_not_lent(self):
+        for item in self.filtered(lambda i: i.state != "available" and i.is_lent):
+            raise ValidationError(
+                self.env._(
+                    "%s is currently lent. Mark it as returned before changing its status.",
+                    item.display_name,
+                )
+            )
+
+    def action_set_maintenance(self):
+        self.write({"state": "maintenance"})
+
+    def action_set_available(self):
+        self.write({"state": "available"})
+
+    def action_retire(self):
+        self.write({"state": "retired"})
 
     def action_view_loans(self):
         self.ensure_one()

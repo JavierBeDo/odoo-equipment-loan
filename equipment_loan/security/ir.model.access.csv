@@ -3,3 +3,4 @@ access_equipment_loan_item_user,equipment.loan.item user,model_equipment_loan_it
 access_equipment_loan_item_manager,equipment.loan.item manager,model_equipment_loan_item,group_manager,1,1,1,1
 access_equipment_loan_user,equipment.loan user,model_equipment_loan,group_user,1,1,1,1
 access_equipment_loan_manager,equipment.loan manager,model_equipment_loan,group_manager,1,1,1,1
+access_equipment_loan_employee,equipment.loan employee,model_equipment_loan,base.group_user,1,0,0,0

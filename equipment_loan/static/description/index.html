@@ -21,6 +21,8 @@
           <li>An item can only be lent to one person at a time. Odoo tells you who has it.</li>
           <li>Overdue loans are highlighted in red, with the number of days late.</li>
           <li>A daily scheduled action creates a to-do for the person in charge of each late loan, only once, and closes it when the equipment is returned.</li>
+          <li>Equipment status: in service, in maintenance or retired. Only equipment in service can be lent, and a status change is logged.</li>
+          <li>Each employee sees only the equipment lent to them, read only, in a My Equipment menu.</li>
           <li>Chatter on every loan and item, so the history is never lost.</li>
         </ul>
       </div>
@@ -28,10 +30,10 @@
         <h3>Good to know</h3>
         <ul>
           <li>Depends only on Employees and Discuss. No Enterprise modules are needed.</li>
-          <li>Two security groups: User (lend and return) and Manager (manage the catalogue).</li>
-          <li>Demo data included: five items and four loans, one of them overdue.</li>
+          <li>Two security groups, listed under Equipment Loans in the user form: User (lend and return) and Manager (manage the catalogue). Any other employee only sees their own loans.</li>
+          <li>Demo data included: six items and four loans, one of them overdue.</li>
           <li>Spanish translation included.</li>
-          <li>Covered by automated tests (loan workflow, overdue search, scheduled action, access rights).</li>
+          <li>Covered by automated tests (loan workflow, equipment status, overdue search, scheduled action, access rights and what each employee can see).</li>
         </ul>
       </div>
     </div>

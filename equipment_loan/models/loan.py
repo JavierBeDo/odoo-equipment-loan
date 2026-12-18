@@ -90,6 +90,16 @@ class EquipmentLoan(models.Model):
     @api.constrains("item_id", "state")
     def _check_item_available(self):
         for loan in self.filtered(lambda l: l.state == "lent"):
+            if loan.item_id.state != "available":
+                raise ValidationError(
+                    self.env._(
+                        "%(item)s cannot be lent: its status is %(status)s.",
+                        item=loan.item_id.display_name,
+                        status=dict(loan.item_id._fields["state"].selection)[
+                            loan.item_id.state
+                        ],
+                    )
+                )
             other = self.search(
                 [
                     ("item_id", "=", loan.item_id.id),

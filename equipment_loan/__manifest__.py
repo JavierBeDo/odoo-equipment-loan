@@ -4,8 +4,10 @@
     "description": """
 Track the loan of company equipment (laptops, phones, tools...) to employees:
 who has what, since when, when it is due back, and which loans are overdue.
+Equipment can be put in maintenance or retired, and each employee only sees
+the equipment lent to them.
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Human Resources",
     "author": "Javier Beltrán Domínguez",
     "website": "https://javierbedo.github.io",

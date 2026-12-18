@@ -6,15 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 01:11+0000\n"
-"PO-Revision-Date: 2026-12-18 01:11+0000\n"
+"POT-Creation-Date: 2026-12-18 14:02+0000\n"
+"PO-Revision-Date: 2026-12-18 14:02+0000\n"
 "Last-Translator: Javier Beltrán Domínguez\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: equipment_loan
+#. odoo-python
+#: code:addons/equipment_loan/models/loan.py:0
+msgid "%(item)s cannot be lent: its status is %(status)s."
+msgstr "%(item)s no se puede prestar: su estado es %(status)s."
 
 #. module: equipment_loan
 #. odoo-python
@@ -27,6 +33,14 @@ msgstr "%(item)s ya está prestado a %(employee)s (%(loan)s)."
 #: code:addons/equipment_loan/models/loan.py:0
 msgid "%(item)s should have been returned by %(employee)s on %(date)s."
 msgstr "%(employee)s debía devolver %(item)s el %(date)s."
+
+#. module: equipment_loan
+#. odoo-python
+#: code:addons/equipment_loan/models/equipment.py:0
+msgid "%s is currently lent. Mark it as returned before changing its status."
+msgstr ""
+"%s está prestado ahora mismo. Márcalo como devuelto antes de cambiar su "
+"estado."
 
 #. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan__message_needaction
@@ -80,6 +94,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_search
 msgid "Available"
 msgstr "Disponible"
+
+#. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form
+msgid "Back in Service"
+msgstr "Volver a servicio"
 
 #. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__category
@@ -162,19 +181,10 @@ msgid "Equipment Loan"
 msgstr "Préstamo de equipo"
 
 #. module: equipment_loan
+#: model:ir.module.category,name:equipment_loan.module_category_equipment_loan
 #: model:ir.ui.menu,name:equipment_loan.menu_equipment_loan_root
 msgid "Equipment Loans"
 msgstr "Préstamos de equipos"
-
-#. module: equipment_loan
-#: model:res.groups,name:equipment_loan.group_manager
-msgid "Equipment Loans: Manager"
-msgstr "Préstamos de equipos: Administrador"
-
-#. module: equipment_loan
-#: model:res.groups,name:equipment_loan.group_user
-msgid "Equipment Loans: User"
-msgstr "Préstamos de equipos: Usuario"
 
 #. module: equipment_loan
 #: model:ir.actions.server,name:equipment_loan.ir_cron_notify_overdue_ir_actions_server
@@ -208,12 +218,6 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_loan.field_equipment_loan__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
-
-#. module: equipment_loan
-#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_search
-#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_search
-msgid "Group By"
-msgstr "Agrupar por"
 
 #. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan__has_message
@@ -250,6 +254,17 @@ msgstr ""
 #: model:ir.model.fields,help:equipment_loan.field_equipment_loan_item__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
+
+#. module: equipment_loan
+#: model:ir.model.fields.selection,name:equipment_loan.selection__equipment_loan_item__state__maintenance
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_search
+msgid "In Maintenance"
+msgstr "En mantenimiento"
+
+#. module: equipment_loan
+#: model:ir.model.fields.selection,name:equipment_loan.selection__equipment_loan_item__state__available
+msgid "In Service"
+msgstr "En servicio"
 
 #. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__code
@@ -326,6 +341,16 @@ msgid "Loans"
 msgstr "Préstamos"
 
 #. module: equipment_loan
+#: model:ir.module.category,description:equipment_loan.module_category_equipment_loan
+msgid "Manage the loan of company equipment to employees."
+msgstr "Gestiona el préstamo de equipos de la empresa a los empleados."
+
+#. module: equipment_loan
+#: model:res.groups,name:equipment_loan.group_manager
+msgid "Manager"
+msgstr "Administrador"
+
+#. module: equipment_loan
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_form
 msgid "Mark as Returned"
 msgstr "Marcar como devuelto"
@@ -346,6 +371,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
+
+#. module: equipment_loan
+#: model:ir.actions.act_window,name:equipment_loan.action_equipment_loan_mine
+#: model:ir.ui.menu,name:equipment_loan.menu_equipment_loan_mine
+msgid "My Equipment"
+msgstr "Mis equipos"
 
 #. module: equipment_loan
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_search
@@ -377,6 +408,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__notes
 msgid "Notes"
 msgstr "Notas"
+
+#. module: equipment_loan
+#: model_terms:ir.actions.act_window,help:equipment_loan.action_equipment_loan_mine
+msgid "Nothing lent to you"
+msgstr "No tienes nada prestado"
 
 #. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan__message_needaction_counter
@@ -437,6 +473,7 @@ msgstr "Vencidos"
 
 #. module: equipment_loan
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_form
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_mine_form
 msgid "Overdue by"
 msgstr "Con un retraso de"
 
@@ -475,6 +512,22 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form
+msgid "Retire"
+msgstr "Dar de baja"
+
+#. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form
+msgid "Retire this equipment? It cannot be lent any more."
+msgstr "¿Dar de baja este equipo? Ya no se podrá prestar."
+
+#. module: equipment_loan
+#: model:ir.model.fields.selection,name:equipment_loan.selection__equipment_loan_item__state__retired
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_search
+msgid "Retired"
+msgstr "De baja"
+
+#. module: equipment_loan
 #: model:ir.model.fields.selection,name:equipment_loan.selection__equipment_loan__state__returned
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_search
 msgid "Returned"
@@ -492,6 +545,17 @@ msgid "SMS Delivery error"
 msgstr ""
 
 #. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form
+msgid "Send this equipment to maintenance? It cannot be lent meanwhile."
+msgstr ""
+"¿Enviar este equipo a mantenimiento? No se podrá prestar mientras tanto."
+
+#. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form
+msgid "Send to Maintenance"
+msgstr "Enviar a mantenimiento"
+
+#. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__serial_number
 msgid "Serial Number"
 msgstr "Número de serie"
@@ -502,6 +566,8 @@ msgid "State"
 msgstr "Estado"
 
 #. module: equipment_loan
+#: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__state
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_search
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_search
 msgid "Status"
 msgstr "Estado"
@@ -520,6 +586,12 @@ msgstr ""
 #: code:addons/equipment_loan/models/loan.py:0
 msgid "The due date cannot be before the loan date."
 msgstr "La fecha de devolución no puede ser anterior a la del préstamo."
+
+#. module: equipment_loan
+#: model_terms:ir.actions.act_window,help:equipment_loan.action_equipment_loan_mine
+msgid "The equipment lent to you will show up here, with its return date."
+msgstr ""
+"Aquí aparecerá el equipo que te han prestado, con su fecha de devolución."
 
 #. module: equipment_loan
 #. odoo-python
@@ -544,6 +616,11 @@ msgid "Unsupported search on Overdue."
 msgstr "Búsqueda no admitida en «Con retraso»."
 
 #. module: equipment_loan
+#: model:res.groups,name:equipment_loan.group_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: equipment_loan
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan__website_message_ids
 #: model:ir.model.fields,field_description:equipment_loan.field_equipment_loan_item__website_message_ids
 msgid "Website Messages"
@@ -559,6 +636,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_form
 msgid "day(s). Ask the employee to return it."
 msgstr "día(s). Pide al empleado que lo devuelva."
+
+#. module: equipment_loan
+#: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_mine_form
+msgid "day(s). Please return it."
+msgstr "día(s). Por favor, devuélvelo."
 
 #. module: equipment_loan
 #: model_terms:ir.ui.view,arch_db:equipment_loan.view_equipment_loan_item_form

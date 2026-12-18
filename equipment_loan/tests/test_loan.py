@@ -116,3 +116,90 @@ class TestEquipmentLoan(TransactionCase):
         self.assertTrue(loan.with_user(user).read(["name"]))
         with self.assertRaises(AccessError):
             self.laptop.with_user(user).write({"name": "Renamed"})
+
+    # ------------------------------------------------------------------
+    # Equipment status
+    # ------------------------------------------------------------------
+    def test_new_equipment_is_in_service(self):
+        self.assertEqual(self.laptop.state, "available")
+
+    def test_equipment_in_maintenance_cannot_be_lent(self):
+        self.laptop.action_set_maintenance()
+        self.assertEqual(self.laptop.state, "maintenance")
+        with self.assertRaises(ValidationError):
+            self._loan()
+
+    def test_retired_equipment_cannot_be_lent(self):
+        self.laptop.action_retire()
+        with self.assertRaises(ValidationError):
+            self._loan()
+
+    def test_back_in_service_can_be_lent_again(self):
+        self.laptop.action_set_maintenance()
+        self.laptop.action_set_available()
+        loan = self._loan()
+        self.assertEqual(loan.state, "lent")
+
+    def test_lent_equipment_cannot_change_status(self):
+        self._loan()
+        with self.assertRaises(ValidationError):
+            self.laptop.action_set_maintenance()
+
+    def test_status_change_is_logged(self):
+        # Odoo's test base class switches tracking off; switch it on for this one
+        Item = self.env["equipment.loan.item"].with_context(
+            tracking_disable=False, mail_notrack=False
+        )
+        item = Item.create({"name": "Tracked laptop"})
+        self.env.cr.precommit.run()  # settles the creation, like a real commit
+        item.action_set_maintenance()
+        self.env.cr.precommit.run()  # tracking is posted just before commit
+        self.assertTrue(
+            item.message_ids.tracking_value_ids,
+            "the status change must appear in the chatter",
+        )
+
+    # ------------------------------------------------------------------
+    # "My equipment": employees only see their own loans
+    # ------------------------------------------------------------------
+    def _employee_user(self, login, employee_name):
+        user = new_test_user(self.env, login=login, groups="base.group_user")
+        employee = self.env["hr.employee"].create(
+            {"name": employee_name, "user_id": user.id}
+        )
+        return user, employee
+
+    def test_employee_sees_only_own_loans(self):
+        user, employee = self._employee_user("loan_emp_1", "Emp One")
+        mine = self._loan(item=self.laptop, employee=employee)
+        other = self._loan(item=self.phone, employee=self.marc)
+        Loan = self.env["equipment.loan"].with_user(user)
+        self.assertEqual(Loan.search([("id", "in", (mine | other).ids)]), mine)
+        self.assertTrue(mine.with_user(user).read(["name"]))
+        with self.assertRaises(AccessError):
+            other.with_user(user).read(["name"])
+
+    def test_employee_cannot_modify_loans(self):
+        user, employee = self._employee_user("loan_emp_2", "Emp Two")
+        mine = self._loan(employee=employee)
+        with self.assertRaises(AccessError):
+            mine.with_user(user).write({"date_due": self.today + timedelta(days=30)})
+        with self.assertRaises(AccessError):
+            mine.with_user(user).action_return()
+
+    def test_loans_team_sees_everything(self):
+        team = new_test_user(
+            self.env, login="loan_team", groups="equipment_loan.group_user"
+        )
+        a = self._loan()
+        b = self._loan(item=self.phone, employee=self.marc)
+        found = self.env["equipment.loan"].with_user(team).search(
+            [("id", "in", (a | b).ids)]
+        )
+        self.assertEqual(found, a | b)
+
+    def test_roles_have_their_own_category(self):
+        category = self.env.ref("equipment_loan.module_category_equipment_loan")
+        for xmlid in ("group_user", "group_manager"):
+            group = self.env.ref("equipment_loan." + xmlid)
+            self.assertEqual(group.category_id, category)
